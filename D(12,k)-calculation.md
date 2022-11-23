@@ -1,4 +1,4 @@
-Searching for chains of 11 or more consecutive integers all with 12 divisors, we rely on certain elementary mathematical proofs:
+Searching for minimal chains of 11 or more consecutive integers all with 12 divisors, we use the procedure described below. We rely on certain elementary mathematical proofs, which we give first.
 
 ## Lemmas
 
@@ -44,6 +44,22 @@ I have currently tested $Z > 2693440879$; I expect to easily test down to $Z > 1
 
 On that basis, I currently recommend running `pcoul` with the option `-p1e9`, which should give decent savings (maybe 30-40%); I hope to be able to improve the recommendation to `-p1e8` in due course, which will give even larger savings.
 
+Class B patterns have already been tested.
+
 ### $D(12,12)$
 
-For $D(12,12)$ we currently have $n_x = 120402988681658048433948$, so we require $Z > \sqrt[5]{n_x/2} = 35968$.
+For $D(12,12)$ we currently have $n_x = 120402988681658048433948$, so we require $Z \ge \sqrt[5]{n_x/2} = 35968$.
+
+Class B patterns have already been tested.
+
+### $D(12,13)$
+
+For $D(12,13)$ we currently have $n_x = 586683019466361719763403545$, so we require $Z \ge \sqrt[5]{n_x/2} = 196550$.
+
+### $D(12,14)$
+
+For $D(12,14)$ we currently have $n_x = 1966089440441196672524986345512345$, so we require $Z \ge \sqrt[5]{n_x/2} = 3967479$.
+
+### $D(12,15)$
+
+For $D(12,15)$ we currently have $n_x = 80215613469168729088982885848674841$, so we require $Z \ge \sqrt[5]{n_x/2} = 8330014$.
