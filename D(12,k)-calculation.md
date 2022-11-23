@@ -40,4 +40,4 @@ For the scheme described above, we require $Z > 21817$.
 
 I have currently tested $Z > 2693440879$; I expect to easily test down to $Z > 10^9$ and will aim to test down to $Z > 10^8$.
 
-On that basis, I currently recommend running `pcoul` with the option `-p1e9`, which should give small savings (maybe 7-10%); I hope to be able to improve the recommendation to `-p1e8` in due course, which will give much larger savings.
+On that basis, I currently recommend running `pcoul` with the option `-p1e9`, which should give decent savings (maybe 30-40%); I hope to be able to improve the recommendation to `-p1e8` in due course, which will give even larger savings.
