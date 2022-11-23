@@ -16,9 +16,9 @@ For $p > Z$, the logic of `sq12` is to generate all $q, r: q < r, p^2qr < n_x$ a
 
 For $D(12,11)$ we currently have $n_x = 9887353188984012120346$, and using the scheme described above we require $Z > \sqrt[5]{n_x/2} = 21817$.
 
-I have currently tested $Z > 2693440879$; I expect to easily test down to $Z > 10^9$ and will aim to test down to $Z > 10^8$.
+I have currently tested $Z > 8 \cdot 10^8$; I expect to easily test down to $Z > 5 \cdot 10^8$ and will aim to test down to $Z > 10^8$.
 
-On that basis, I currently recommend running `pcoul` with the option `-p1e9`, which should give decent savings (maybe 30-40%); I hope to be able to improve the recommendation to `-p1e8` in due course, which will give even larger savings.
+On that basis, I currently recommend running `pcoul` with the option `-p5e8`, which should give decent savings (maybe 50% or so); I hope to be able to improve the recommendation to `-p1e8` in due course, which will give even larger savings.
 
 Class B patterns have already been tested. (1260 patterns, total time 153.16s.)
 
