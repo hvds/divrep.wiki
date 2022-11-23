@@ -1,4 +1,44 @@
-Searching for minimal chains of 11 or more consecutive integers all with 12 divisors, we use the procedure described below. We rely on certain elementary mathematical proofs, which we give first.
+Searching for minimal chains of 11 or more consecutive integers all with 12 divisors, we use the procedure described here. We rely on certain elementary mathematical proofs, which we also give below.
+
+## The logic of the calculation
+
+Lemmas 1 to 7 below are all derived by the general logic built into `pcoul`. So in particular, any pattern `pcoul` attempts will include one of $32p$ and $8p^2$ but not both. Let us call those **class A** and **class B** patterns, respectively.
+
+There is a proposed proof that no class B pattern can provide a complete chain of length $\ge 10$; however since these patterns fix a square they can be run very quickly, so it is as easy just to run them. I have done this for all class B patterns for $D(12,11)$  and $D(12,12)$.
+
+For class A patterns, we refine things further following a scheme proposed by Dmitry Petukhov. Each element of a chain must have a factor of the form $p^2$, $p^5$ or $p^{11}$. Given a best known upper limit $n_x$, we select a threshold $Z > \sqrt[5]{n_x/2}$. Primes $p > Z$ we check globally for all patterns using the program `sq12`, to show that no element in a chain up to $n_x$ can be divisible by $p^2$. For the individual class A patterns we then run `pcoul` with the option `-p<Z>`, to have it try all combinations within the given pattern of qualifying prime powers $p^2, p^5, p^{11}: p \le Z$. Thus for each pattern all possible $p$ are considered.
+
+For $p > Z$, the logic of `sq12` is to generate all $q, r: q < r, p^2qr < n_x$ and $q: p^2q^3 < n_x$, and in each case select the pivot $h=32s$ as the nearest multiple of 32 to $p^2qr$ or $p^2q^3$. For every choice of $q$ and $r$, we then print $p^2qr$ (or $p^2q^3$) if all of $(h-3, h-2, ..., h+3)$ have 12 divisors; if any cases are printed, they are then fully checked manually. `sq12` takes advantage of Lemmas 1 to 7 below to reject cases more efficiently.
+
+## Z
+
+### $D(12,11)$
+
+For $D(12,11)$ we currently have $n_x = 9887353188984012120346$, and using the scheme described above we require $Z > \sqrt[5]{n_x/2} = 21817$.
+
+I have currently tested $Z > 2693440879$; I expect to easily test down to $Z > 10^9$ and will aim to test down to $Z > 10^8$.
+
+On that basis, I currently recommend running `pcoul` with the option `-p1e9`, which should give decent savings (maybe 30-40%); I hope to be able to improve the recommendation to `-p1e8` in due course, which will give even larger savings.
+
+Class B patterns have already been tested. (1260 patterns, total time 153.16s.)
+
+### $D(12,12)$
+
+For $D(12,12)$ we currently have $n_x = 120402988681658048433948$, so we require $Z \ge \sqrt[5]{n_x/2} = 35968$.
+
+Class B patterns have already been tested. (872 patterns, total time 271.93s.)
+
+### $D(12,13)$
+
+For $D(12,13)$ we currently have $n_x = 586683019466361719763403545$, so we require $Z \ge \sqrt[5]{n_x/2} = 196550$.
+
+### $D(12,14)$
+
+For $D(12,14)$ we currently have $n_x = 1966089440441196672524986345512345$, so we require $Z \ge \sqrt[5]{n_x/2} = 3967479$.
+
+### $D(12,15)$
+
+For $D(12,15)$ we currently have $n_x = 80215613469168729088982885848674841$, so we require $Z \ge \sqrt[5]{n_x/2} = 8330014$.
 
 ## Lemmas
 
@@ -23,43 +63,3 @@ Lemma 6: We cannot have both $\tau(32p) = 12$ and $\tau(32p - 2 = 6q^2) = 12$, a
 
 Lemma 7: If $(32p - 2, 32p, 32p + 2)$ are all elements of a chain, with $p > 3$, then either $32p - 2 = 18q^2$ or $32p + 2 = 18q^2$ for some prime $q$.
 * This follows immediately from Lemma 6.
-
-## The logic of the calculation
-
-Lemmas 1 to 7 above are all derived by the general logic built into pcoul. So in particular, any pattern it attempts will include one of $32p$ and $8p^2$ but not both. Let us call those class A and class B patterns, respectively.
-
-There is a proposed proof that no class B pattern can provide a complete chain; however since these patterns fix a square they can be run very quickly, so it is easier just to run them. I have done this for all class B patterns for $D(12,11)$ in 153.16s and for $D(12,12)$ in 271.93s.
-
-For class A patterns, we refine things further following a scheme proposed by Dmitry Petukhov. Each element of a chain must have a factor of the form $p^2$, $p^5$ or $p^{11}$. Given a best known upper limit $n_x$, we select a threshold $Z > \sqrt[5]{n_x/2}$. Primes $p > Z$ we handle globally for all patterns using the program `sq12`, to show that no element in a chain up to $n_x$ can be divisible by $p^2$. For the individual class A patterns we then run `pcoul` with the option `-p<Z>`, to have it try all combinations within the given pattern of qualifying prime powers $p^2, $p^5, $p^{11}: p \le Z$. Thus for each pattern all possible $p$ are considered.
-
-For $p > Z$, the logic of `sq12` is to generate all $q, r: q < r, p^2qr < n_x$ and $q: p^2q^3 < n_x$, and in each case select the pivot $h=32s$ as the nearest multiple of 32 to $p^2qr$ or $p^2q^3$. For every choice of $q$ and $r$, we then print $p^2qr$ (or $p^2q^3$) if all of $(h-3, h-2, ..., h+3)$ have 12 divisors; if any cases are printed, they are then fully checked manually. `sq12` takes advantage of Lemmas 1 to 7 above to reject cases more efficiently.
-
-## Z
-
-### $D(12,11)$
-
-For $D(12,11)$ we currently have $n_x = 9887353188984012120346$, and using the scheme described above we require $Z > \sqrt[5]{n_x/2} = 21817$.
-
-I have currently tested $Z > 2693440879$; I expect to easily test down to $Z > 10^9$ and will aim to test down to $Z > 10^8$.
-
-On that basis, I currently recommend running `pcoul` with the option `-p1e9`, which should give decent savings (maybe 30-40%); I hope to be able to improve the recommendation to `-p1e8` in due course, which will give even larger savings.
-
-Class B patterns have already been tested.
-
-### $D(12,12)$
-
-For $D(12,12)$ we currently have $n_x = 120402988681658048433948$, so we require $Z \ge \sqrt[5]{n_x/2} = 35968$.
-
-Class B patterns have already been tested.
-
-### $D(12,13)$
-
-For $D(12,13)$ we currently have $n_x = 586683019466361719763403545$, so we require $Z \ge \sqrt[5]{n_x/2} = 196550$.
-
-### $D(12,14)$
-
-For $D(12,14)$ we currently have $n_x = 1966089440441196672524986345512345$, so we require $Z \ge \sqrt[5]{n_x/2} = 3967479$.
-
-### $D(12,15)$
-
-For $D(12,15)$ we currently have $n_x = 80215613469168729088982885848674841$, so we require $Z \ge \sqrt[5]{n_x/2} = 8330014$.
