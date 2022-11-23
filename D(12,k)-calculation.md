@@ -12,7 +12,7 @@ For $p > Z$, the logic of `sq12` is to generate all $q, r: q < r, p^2qr < n_x$ a
 
 ## Z
 
-### $D(12,11)$
+### D(12,11)
 
 For $D(12,11)$ we currently have $n_x = 9887353188984012120346$, and using the scheme described above we require $Z > \sqrt[5]{n_x/2} = 21817$.
 
@@ -22,21 +22,21 @@ On that basis, I currently recommend running `pcoul` with the option `-p1e9`, wh
 
 Class B patterns have already been tested. (1260 patterns, total time 153.16s.)
 
-### $D(12,12)$
+### D(12,12)
 
 For $D(12,12)$ we currently have $n_x = 120402988681658048433948$, so we require $Z \ge \sqrt[5]{n_x/2} = 35968$.
 
 Class B patterns have already been tested. (872 patterns, total time 271.93s.)
 
-### $D(12,13)$
+### D(12,13)
 
 For $D(12,13)$ we currently have $n_x = 586683019466361719763403545$, so we require $Z \ge \sqrt[5]{n_x/2} = 196550$.
 
-### $D(12,14)$
+### D(12,14)
 
 For $D(12,14)$ we currently have $n_x = 1966089440441196672524986345512345$, so we require $Z \ge \sqrt[5]{n_x/2} = 3967479$.
 
-### $D(12,15)$
+### D(12,15)
 
 For $D(12,15)$ we currently have $n_x = 80215613469168729088982885848674841$, so we require $Z \ge \sqrt[5]{n_x/2} = 8330014$.
 
