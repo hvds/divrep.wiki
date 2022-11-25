@@ -16,15 +16,17 @@ For $p > Z$, the logic of `sq12` is to generate all $q, r: q < r, p^2qr < n_x$ a
 
 For $D(12,11)$ we currently have $n_x = 9887353188984012120346$, and using the scheme described above we require $Z > \sqrt[5]{n_x/2} = 21817$.
 
-I have currently tested $Z > 8 \cdot 10^8$; I expect to easily test down to $Z > 5 \cdot 10^8$ and will aim to test down to $Z > 10^8$.
+I have currently tested $Z > 10^8$, so I currently recommend running `pcoul` with the option `-p1e8`.
 
-On that basis, I currently recommend running `pcoul` with the option `-p5e8`, which should give decent savings (maybe 50% or so); I hope to be able to improve the recommendation to `-p1e8` in due course, which will give even larger savings.
+I will continue to test further large primes until the calculations for $D(12,11)$ are complete; I currently hope to reach $Z > 5 \cdot 10^7$ by around 28th November 2022.
 
 Class B patterns have already been tested. (1260 patterns, total time 153.16s.)
 
 ### D(12,12)
 
 For $D(12,12)$ we currently have $n_x = 120402988681658048433948$, so we require $Z \ge \sqrt[5]{n_x/2} = 35968$.
+
+I have currently tested $Z > 6 \cdot 10^{10}$, I hope to reduce that at least to $10^9$ and maybe to $10^8$ by the time we might consider starting full calculations for $D(12,12)$.
 
 Class B patterns have already been tested. (872 patterns, total time 271.93s.)
 
