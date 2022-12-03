@@ -16,7 +16,7 @@ For $p > Z$, the logic of `sq12` is to generate all $q, r: q < r, p^2qr < n_x$ a
 
 For $D(12,11)$ we currently have $n_x = 9887353188984012120346$, and using the scheme described above we require $Z > \sqrt[5]{n_x/2} = 21817$.
 
-I have so far tested $Z > 2 \cdot 10^7$, and will continue to test further large primes until the calculations for $D(12,11)$ are complete; I expect to reach $Z > 10^7$ by around 9th December 2022.
+I have so far tested $Z > 17 \cdot 10^6$, and will continue to test further large primes until the calculations for $D(12,11)$ are complete; I expect to reach $Z > 10^7$ by around 9th December 2022.
 
 I currently recommend running `pcoul` with at least `-p2e7`.
 
