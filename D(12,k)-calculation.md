@@ -16,9 +16,9 @@ For $p > Z$, the logic of `sq12` is to generate all $q, r: q < r, p^2qr < n_x$ a
 
 For $D(12,11)$ we currently have $n_x = 9887353188984012120346$, and using the scheme described above we require $Z > \sqrt[5]{n_x/2} = 21817$.
 
-I have so far tested $Z > 17 \cdot 10^6$, and had planned to continue testing further large primes until the calculations for $D(12,11)$ are complete (in which case I would expect to reach $Z > 10^7$ by around 9th December 2022). However the introduction of the `-W` option with [v20221201](https://github.com/hvds/divrep/releases/tag/20221201) means this may not be needed, so it may make more sense to start testing large primes for $D(12,12)$.
+I have so far tested $Z > 16 \cdot 10^6$, and had planned to continue testing further large primes until the calculations for $D(12,11)$ are complete (in which case I would expect to reach $Z > 10^7$ by around 9th December 2022). However the introduction of the `-W` option with [v20221201](https://github.com/hvds/divrep/releases/tag/20221201) means this may not be needed, so it may make more sense to start testing large primes for $D(12,12)$.
 
-I currently recommend running `pcoul` with `-p2e7` or `-p17e6`.
+I currently recommend running `pcoul` with `-p2e7` or `-p16e6`.
 
 Class B patterns have already been tested. (1260 patterns, total time 153.16s.)
 
