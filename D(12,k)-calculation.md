@@ -18,7 +18,7 @@ For $D(12,11)$ we currently have $n_x = 9887353188984012120346$, and using the s
 
 I have so far tested $Z > 14 \cdot 10^6$, and will continue testing further large primes until the calculations for $D(12,11)$ are complete. However the introduction of the `-W` option with [v20221201](https://github.com/hvds/divrep/releases/tag/20221201) means further improvements are no longer critical.
 
-I currently recommend running `pcoul` with `-p2e7` or `-p15e6`.
+I currently recommend running `pcoul` with `-p14e6`.
 
 Class B patterns have already been tested. (1260 patterns, total time 153.16s.)
 
