@@ -16,7 +16,7 @@ For $p > Z$, the logic of `sq12` is to generate all $q, r: q < r, p^2qr < n_x$ a
 
 For $D(12,11)$ we currently have $n_x = 9887353188984012120346$, and using the scheme described above we require $Z > \sqrt[5]{n_x/2} = 21817$.
 
-I have so far tested $Z > 15 \cdot 10^6$, and will continue testing further large primes until the calculations for $D(12,11)$ are complete. However the introduction of the `-W` option with [v20221201](https://github.com/hvds/divrep/releases/tag/20221201) means further improvements are no longer critical.
+I have so far tested $Z > 14 \cdot 10^6$, and will continue testing further large primes until the calculations for $D(12,11)$ are complete. However the introduction of the `-W` option with [v20221201](https://github.com/hvds/divrep/releases/tag/20221201) means further improvements are no longer critical.
 
 I currently recommend running `pcoul` with `-p2e7` or `-p15e6`.
 
@@ -26,7 +26,7 @@ Class B patterns have already been tested. (1260 patterns, total time 153.16s.)
 
 For $D(12,12)$ we currently have $n_x = 120402988681658048433948$, so we require $Z \ge \sqrt[5]{n_x/2} = 35968$.
 
-I have currently tested $Z > 4 \cdot 10^9$, I aim to reduce that at least to $10^9$ by the time we start full calculations for $D(12,12)$, and will continue in the direction of $10^8$.
+I have currently tested $Z > 2 \cdot 10^9$, I aim to reduce that at least to $10^9$ by the time we start full calculations for $D(12,12)$, and will continue in the direction of $10^8$.
 
 Class B patterns have already been tested. (872 patterns, total time 271.93s.)
 
