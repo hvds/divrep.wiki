@@ -26,7 +26,7 @@ Class B patterns have already been tested. (1260 patterns, total time 153.16s.)
 
 For $D(12,12)$ we currently have $n_x = 120402988681658048433948$, so we require $Z \ge \sqrt[5]{n_x/2} = 35968$.
 
-I have currently tested $Z > 7 \cdot 10^8$, I will continue in the direction of $10^8$.
+I have currently tested $Z > 5 \cdot 10^8$, I will continue in the direction of $10^8$.
 
 Class B patterns have already been tested. (872 patterns, total time 271.93s.)
 
