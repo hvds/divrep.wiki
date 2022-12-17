@@ -63,5 +63,5 @@ Lemma 5: We cannot have both of $\tau(32p) = 12, \tau(32p + 8) = 12$.
 Lemma 6: We cannot have both $\tau(32p) = 12$ and $\tau(32p - 2 = 6q^2) = 12$, and we cannot have both $\tau(32p) = 12$ and $\tau(32p + 2 = 6q^2) = 12$.
 * In the first case we have $3q^2 = 16p + 1$, and in the second case $3q^2 = 16p - 1$. But with $q$ prime, $3q^2 \equiv 3 \pmod{8}$, a contradiction.
 
-Lemma 7: If $(32p - 2, 32p, 32p + 2)$ are all elements of a chain, with $p > 3$, then either $32p - 2 = 18q^2$ or $32p + 2 = 18q^2$ for some prime $q$.
+Lemma 7: If $(32p - 2, 32p, 32p + 2)$ are all elements of a chain, with $p > 3$, then either $32p - 2 = 18q$ or $32p + 2 = 18q$ for some prime $q$.
 * This follows immediately from Lemma 6.
