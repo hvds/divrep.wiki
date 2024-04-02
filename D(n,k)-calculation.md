@@ -30,8 +30,6 @@ We also classify each $t_i$ according to whether it is odd (`need_square[]`), 2 
 
 If `need_square[]` is empty, we then iterate over the possible values of $j$ (written `ati`). For each value we first check the inverses, then check the primes, then check the others, bailing out at the first rejection. If all tests pass we have a candidate.
 
-- Note that if the code is compiled without defining `PARALLEL` (the `make` target **coul**), we fully check the `need_other[]` values one at a time. If the code is compiled *with* `PARALLEL` (the `make` target **pcoul**), the values are tested in parallel, performing the fastest tests on each value before proceeding to slower tests.
-
-Note (TODO), for the case when `need_square[]` is empty we restrict $j$ to fit in 64 bits. The code will abort with an error if the maximum is so high that this would not be sufficient.
+- Note that the `need_other[]` values are tested in parallel, performing the fastest tests on each value before proceeding to slower tests. In latest code, this is also done for the `need_prime[]` values.
 
 If `need_square[]` is not empty (see `nqc` in the code), we use a different path: if there are multiple squares, we invoke code to solve the Pell equation involving the first two, and iterate over the results. If there is exactly one square at $v_i$, we decide the highest power $g$ we can require as $g = \gcd({ d - 1: d | t_i })$, and iterate only over the $g$'th roots of $o_i \pmod{Q_i}$ as prepared for us in `recurse()`.
