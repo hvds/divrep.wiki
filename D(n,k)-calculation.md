@@ -9,7 +9,7 @@ Note that [A292580](https://oeis.org/A292580) refers instead to $T(n,k)$, with t
 These terms are used throughout this page, and in the code and its output.
 
 - **position**, **value**: the $k$ consecutive numbers $v_i = v + i$, $0 \le i < k$. Position $i$ is the index; $v_i$ is the value there.
-- **allocation**: the choice to search only those $v$ for which $p^{x-1}$ exactly divides $v_i$. It contributes a factor $x$ to $\tau(v_i)$, so $x$ must divide $n$. The search tries every possible allocation in turn, so each one selects a part of the search space.
+- **allocation**: the choice to search only those $v$ for which $p^{x-1}$ exactly divides $v_i$. It contributes a factor $x$ to $\tau(v_i)$, so $x$ must divide $n$. The search tries every possible allocation in turn, so each one selects a part of the search space; it is not a claim that the solution has that form.
 - **remaining tau** ($t_i$): the part of $n$ not yet supplied by allocations at position $i$.
 - **$q_i$**: the product of the prime powers allocated at position $i$.
 - **$a_q$, $r_q$**: every allocation is a congruence on $v_0$; combining them all by the Chinese Remainder Theorem gives $v_0 \equiv r_q \pmod{a_q}$.
@@ -58,7 +58,7 @@ For a prime $k/2 < p \le k$, some positions have no other position at distance $
 
 With `-W<P>`, once a batch is complete the search first handles every case in which some unforced prime $p > P$ is allocated. For each position and power where such a prime could fit below the maximum, it works through the primes $p > P$ from the largest down, allocates $p^{x-1}$ at that position, and walks at once, without any further recursion. After that, the normal search for the batch continues as if `-p<P>` had been given: it allocates no unforced prime above $P$.
 
-This is much faster than reaching the same cases by recursion, which would make many allocations that leave almost nothing to test. Choosing $P$ well can give a large speedup. The sweep is done by `walk_midp()`.
+This is much faster than reaching the same cases by recursion, which would make many allocations that leave almost nothing to test. Choosing $P$ well can give a large speedup (see "Example: choosing options" below). The sweep is done by `walk_midp()`.
 
 ## Unforced allocation
 
@@ -98,7 +98,7 @@ The search walks if $w$ is less, and recurses otherwise. These are crude estimat
 
 When a square is available (see below), the walk is much shorter and its cost is estimated differently. By default the same gain is used for these walks; `-G` overrides it for them.
 
-The decision is made once, when a new power is started. After that the search stays with it, even if the maximum is later lowered by a new candidate. The best gain varies a lot from case to case, and choosing it well can make a large difference to the run time.
+The decision is made once, when a new power is started. After that the search stays with it, even if the maximum is later lowered by a new candidate. The best gain varies a lot from case to case, and choosing it well can make a large difference to the run time; see the example below.
 
 ## Walking
 
@@ -145,3 +145,16 @@ Two special cases have their own methods. You only need to know about them to un
 | `-a`, `-b<id>` | list batches, or run only some of them |
 
 See the README for the full list of options and their syntax.
+
+## Example: choosing options
+
+The graph shows the CPU time of a full run of $D(12,9)$, with `-x15724736975643` (its known value), for a range of `-g` and `-W`, with `-f5` (left) and `-f7` (right).<sup>[1](#footnote_1)</sup>
+
+![CPU time of D(12,9) against -g, for several -W, with -f5 and -f7](https://raw.githubusercontent.com/wiki/hvds/divrep/images/d12-9-gain.png)
+
+- Without `-W`, the gain matters a lot: too low a gain can more than double the run time. Here the best gain is about 16, and higher gains slowly get worse again.
+- A well-chosen `-W` makes the run faster, and the gain much less critical. With `-f5 -W3e3`, every gain from 2 to 64 is within 10% of the best.
+- The best `-W` depends on `-f`. With `-f5`, a `-W` between `3e3` and `1e4` halves the run time; with `-f7`, every `-W` tried makes it slower.
+- So the options interact, and should be tuned together rather than one at a time. The best here is `-f5 -W3e3 -g8`, at about half the time of the best run without `-W`.
+
+<a name="footnote_1">1</a>: Each point is a single run on one machine, so small differences should not be relied on.
