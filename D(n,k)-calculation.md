@@ -144,7 +144,7 @@ Two special cases have their own methods. You only need to know about them to un
 | `-p<min>:<max>` | allocate only primes $p \le max$, including at least one $p > min$ (a partial search) |
 | `-a`, `-b<id>` | list batches, or run only some of them |
 
-See the README for the full list of options and their syntax.
+See [pcoul options](pcoul-options) for the full list of options and their syntax.
 
 ## Example: choosing options
 

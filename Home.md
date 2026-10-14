@@ -2,7 +2,7 @@ The C and Perl code in this repository provides a variety of resources aimed at 
 
 The Perl code (which also includes some inline C) searches for values of this sequence and several similar sequences of arithmetic progressions ("AP") of numbers sharing divisor-related characteristics. Most of the Perl programs accept a "type" option (**-y\<type\>**) that specifies which sequence type to consider:
 - option **-yo**, module `Type::OneSeq`, $\min d: \forall i: 0 <= i < k \implies \tau(d + i) = n$
-- - C executable `pcoul`
+- - C executable `pcoul` (see [pcoul options](pcoul-options))
 - option **-yt**, module `Type::TauSeq`, $\min d: \forall i: 0 <= i < k \implies \tau(n + id) = \tau(n)$
 - option **-ya**, module `Type::AddSeq`, $\min d: \forall i: 0 <= i < k \implies \tau(d + in) = n$
 - - C executable `pcaul`
