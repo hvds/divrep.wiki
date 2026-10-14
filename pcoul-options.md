@@ -8,7 +8,8 @@ It describes the code on the master branch as of 2026-10-14 (commit `028e0b3`). 
 pcoul [options] <n> <k>
 ```
 
-`<n>` and `<k>` come after all options: the search is for $D(n,k)$, the least $v$ such that $\tau(v+i) = n$ for every $0 \le i < k$. $n$ is normally even (for odd $n$ only $D(n,1)$ exists). $k$ may be at most 66. The code is aimed at $n$ up to a few thousand; much larger $n$ may need a lot of memory and a long start-up time.
+`<n>` and `<k>` come after all options: the search is for $D(n,k)$, the least $v$ such that $\tau(v+i) = n$ for every $0 \le i < k$. $k$ may be at most 66. The code is aimed at $n$ up to a few thousand; much larger $n$ may need a lot of memory and a long start-up time.
+- For odd $n$, only $D(n,1)$ exists; for `pcaul` the same seems to hold, but it is not proven; for `pcrul` odd $n$ are normal.
 
 Options start with `-`, and take their value directly after the option letter(s), with no space: `-x1000`, not `-x 1000`. An argument `--` ends the options.
 
@@ -31,7 +32,7 @@ These options change how the work is done, but not which values are covered: a f
 - **`-js<i>,<i>,...`**: allocate at the positions in the order given, then walk. This is expected to be useful only with `-b`.
 - **`-jp`**: wait for a complete batch before solving a Pell equation (see "Squares" on the calculation page). This makes `-a` list those batches, and lets `-b` run one; it also changes the batch ids.
 - **`-W<P>`**: for each batch, first sweep all the cases that allocate an unforced prime above $P$, then continue as if `-p<P>` had been given. A well-chosen value can give a large speedup.
-- **`-WW<P>`**: do only the sweep of `-W<P>` for each batch, and skip the rest.
+- **`-WW<P>`**: do only the sweep of `-W<P>` for each batch, and skip the rest. Unlike the other options in this section, this is a partial search (see below): it covers only the cases that allocate an unforced prime above $P$.
 - **`-Wx<list>`**: as `-W`, with a separate threshold for each power (see "Prime limits" below).
 - **`-P<P>`**: cap the prime limit used in the walk-or-recurse decision at $P$. If a run is split by prime ranges (for example `-p100`, `-p100:200`, `-p200:300`), give all parts the same `-P100` so that the decisions are made in the same way, and the parts together test the same cases as a single `-p300 -P100` run.
 - **`-h<t>`**: test roughness for remaining tau of at least $t$, so that such values are resolved by trial factorization where possible. This is a tuning option; it is expected to be replaced by something automatic.
@@ -45,7 +46,7 @@ These options restrict the search to part of the space. A run using any of them 
 - **`-fr`**: apply the `-p` maximum (and any `-px` maxima) to forced primes too.
 - **`-px<list>`**: per-power overrides of the `-p` limits (see "Prime limits" below).
 - **`-m<mod>=<val>`**: search only $v \equiv val \pmod{mod}$. **`-m<mod>!<val>`** excludes that residue class instead. Either may be given several times. These only reject allocations that are inconsistent with the condition; they do not choose allocations to satisfy it.
-- **`-b<id>`**, **`-b<min>:<max>`**: run only the given batch, or range of batches, using the ids that `-a` shows; either end of the range may be left out. A run of every batch, in parts, covers the same ground as a single run.
+- **`-b<id>`**, **`-b<min>:<max>`**: run only the given batch, or range of batches, using the ids that `-a` shows _with the same options_; either end of the range may be left out. A run of every batch, in parts, covers the same ground as a single run.
 - **`-I<pattern>`**: force the given allocations into place, and search only below them. The pattern has the form of a progress line (`305`), such as `-I'2^5 3^2 2 . 2^2.3'`.
 
 ### Prime limits
@@ -66,7 +67,9 @@ When redirecting the output of `-a` to a file, also give `-Ls0`, so that progres
 
 ## Logging and recovery
 
-- **`-r<path>`**: write progress to the log file at `<path>`, at least once every 600 seconds (see `-Lf`). If the file already exists, the run first reads it, and continues from the last point it records; it must be given the same options as the original run. Without `-r`, progress is shown only on the terminal.
+Note that progress logging occurs only at certain points in the program. Currently there are no such points within the factorization code, so a long factorization may delay progress updates for an indeterminate time.
+
+- **`-r<path>`**: write progress to the log file at `<path>`, by default every 600 seconds (see `-Lf`). If the file already exists the run first reads it, and continues from the last point it records; it must be given the same options as the original run. Without `-r`, progress is shown only on the terminal.
 - **`-R`**: with `-r`, do not read the existing log: start from the beginning, and append to it.
 - **`-Lf<s>`**: write progress to the log at most every $s$ seconds (default 600). On recovery, at most this much work is lost.
 - **`-Ls<s>`**: show progress on the terminal every $s$ seconds (default 1). `-Ls0` shows none.
@@ -87,6 +90,6 @@ These are mainly for development and testing.
 - **`-df`**: show the prepared forced-prime batches.
 - **`-dx`**: show the $p^x$ constraints.
 - **`-dt`**: show the target tau at each position.
-- **`-dc`**, **`-dC`**: show the modular constraints (`-dC` more of them).
+- **`-dc`**, **`-dC`**: show the modular constraints (`-dC` shows more detail).
 - **`-dm`**: track and show some internal statistics, and imply `-dl`.
-- **`-dl`**: at the end of the run, report the extra lines the harness needs: a `500` line if no solution was found, else the factorization of each value of the best one (`211` lines).
+- **`-dl`**: at the end of the run, report extra lines used by the automated harness: a `500` line if no solution was found, else the factorization of each value of the best one (`211` lines).
