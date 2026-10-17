@@ -29,7 +29,7 @@ These options change how the work is done, but not which values are covered: a f
 - **`-g<gain>`**, **`-g<antigain>:<gain>`**: set the gain for the walk-or-recurse decision to $gain / antigain$ (default 1). A higher gain means more recursion and shorter walks. Choosing it well can make a large difference to the run time.
 - **`-G<gain>`**, **`-G<antigain>:<gain>`**: as `-g`, but only for the decision when a square is available. By default the same value as `-g`.
 - **`-f<p>`**: treat every prime up to $p$ as forced at every position, rather than letting it be allocated later as an unforced prime. In `pcoul`, when $n \equiv 2 \pmod 4$ this already happens for every forced prime, and `-f` has no effect. See "Forced primes and batches" on the calculation page.
-- **`-F<p>`**, **`-F`**: treat every prime $p$ and above as unforceable. `-F` alone means `-F1`. `-F<n>` with $n < 2$ has known bugs in release 20261014, fixed afterwards.
+- **`-F<p>`**, **`-F`**: treat every prime $p$ and above as unforceable. `-F` alone means `-F1`. `-F<n>` with $n \le 2$ has known bugs in release 20261014, fixed afterwards.
 - **`-j<s>`**: the strategy for choosing the next position to allocate at, from `-j0` to `-j4`. The default is `-j1` when $n$ has at least two distinct odd prime factors, otherwise `-j0`. See "Strategies" on the calculation page.
 - **`-js<i>,<i>,...`**: allocate at the positions in the order given, then walk. This is expected to be useful only with `-b`.
 - **`-jp`**: wait for a complete batch before solving a Pell equation (see "Squares" on the calculation page). This makes `-a` list those batches, and lets `-b` run one; it also changes the batch ids.
